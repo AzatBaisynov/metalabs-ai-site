@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Металабс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #ffffff;
+      --color-surface: rgba(255, 255, 255, 0.85);
+      --color-text: #0f172a;
+      --color-text-muted: #64748b;
+      --color-accent: #6366f1;
+      --color-accent-hover: #4f46e5;
+      --color-accent-light: #eef2ff;
+      --color-border: rgba(99, 102, 241, 0.12);
+      --color-shadow: rgba(15, 23, 42, 0.08);
+      --nav-height: 72px;
+      --radius: 10px;
+      --transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: transparent;
+      transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
+    }
+
+    .header.scrolled {
+      background: var(--color-surface);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      box-shadow: 0 1px 0 var(--color-border), 0 4px 24px var(--color-shadow);
+    }
+
+    .header__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* Logo */
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo__icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .logo__text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+    }
+
+    .logo__text span {
+      color: var(--color-accent);
+    }
+
+    /* Nav */
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .nav__link {
+      position: relative;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--color-accent);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .nav__link:hover {
+      color: var(--color-text);
+      background: var(--color-accent-light);
+    }
+
+    .nav__link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* CTA */
+
+    .btn-cta {
+      flex-shrink: 0;
+      margin-left: 16px;
+      padding: 9px 22px;
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--color-accent);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-cta:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-cta:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Burger */
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      margin-left: auto;
+      width: 40px;
+      height: 40px;
+      padding: 8px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: background var(--transition);
+    }
+
+    .burger:hover {
+      background: var(--color-accent-light);
+    }
+
+    .burger__line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+      transform-origin: center;
+    }
+
+    .burger.open .burger__line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .burger.open .burger__line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .burger.open .burger__line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile drawer */
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: var(--color-surface);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: 0 8px 32px var(--color-shadow);
+      padding: 16px 24px 24px;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform var(--transition), opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .mobile-nav.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-nav__link {
+      display: block;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .mobile-nav__link:hover {
+      color: var(--color-text);
+      background: var(--color-accent-light);
+    }
+
+    .mobile-nav .btn-cta {
+      display: block;
+      text-align: center;
+      margin: 12px 0 0;
+    }
+
+    /* ── HERO ── */
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33%       { transform: translateY(-14px) rotate(2deg); }
+      66%       { transform: translateY(7px) rotate(-1deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33%       { transform: translateY(10px) rotate(-2deg); }
+      66%       { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    @keyframes spinRing {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes blobPulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.08); }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50%       { transform: scale(1.6); opacity: 0.4; }
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding-top: var(--nav-height);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Background blobs */
+    .hero__blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: blobPulse 9s ease-in-out infinite;
+    }
+
+    .hero__blob--1 {
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, rgba(99,102,241,0.14) 0%, transparent 70%);
+      top: -140px;
+      right: -120px;
+      animation-delay: 0s;
+    }
+
+    .hero__blob--2 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(139,92,246,0.11) 0%, transparent 70%);
+      bottom: -80px;
+      left: -100px;
+      animation-delay: -3.5s;
+    }
+
+    .hero__blob--3 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 70%);
+      top: 45%;
+      left: 38%;
+      animation-delay: -6s;
+    }
+
+    /* Layout */
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    /* ── LEFT: text content ── */
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 100px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.1s forwards;
+    }
+
+    .hero__badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    .hero__title {
+      margin-top: 20px;
+      font-size: clamp(2rem, 3.8vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      color: var(--color-text);
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.2s forwards;
+    }
+
+    .hero__title-accent {
+      background: linear-gradient(135deg, var(--color-accent) 0%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero__desc {
+      margin-top: 20px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--color-text-muted);
+      max-width: 460px;
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.32s forwards;
+    }
+
+    .hero__actions {
+      margin-top: 36px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.44s forwards;
+    }
+
+    .hero__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition),
+                  box-shadow var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .hero__btn--primary {
+      color: #fff;
+      background: var(--color-accent);
+      border: 2px solid transparent;
+      box-shadow: 0 4px 18px rgba(99,102,241,0.38);
+    }
+
+    .hero__btn--primary:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(99,102,241,0.48);
+    }
+
+    .hero__btn--outline {
+      color: var(--color-accent);
+      background: transparent;
+      border: 2px solid var(--color-accent);
+    }
+
+    .hero__btn--outline:hover {
+      background: var(--color-accent-light);
+      transform: translateY(-2px);
+    }
+
+    .hero__btn--primary:active,
+    .hero__btn--outline:active {
+      transform: translateY(0);
+    }
+
+    /* Stats row */
+    .hero__stats {
+      margin-top: 52px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.55s forwards;
+    }
+
+    .hero__stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero__stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.025em;
+    }
+
+    .hero__stat-label {
+      font-size: 0.77rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .hero__stat-divider {
+      width: 1px;
+      height: 34px;
+      background: var(--color-border);
+      flex-shrink: 0;
+    }
+
+    /* ── RIGHT: visual ── */
+
+    .hero__visual {
+      position: relative;
+      height: 500px;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.35s forwards;
+    }
+
+    /* Rotating dashed ring */
+    .hero__ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(99,102,241,0.22);
+      animation: spinRing 22s linear infinite;
+      z-index: 1;
+    }
+
+    .hero__ring::after {
+      content: '';
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      margin-left: -7px;
+      width: 13px;
+      height: 13px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(99,102,241,0.7);
+    }
+
+    /* Main card */
+    .hero__card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 220px;
+      height: 270px;
+      background: linear-gradient(150deg, #ffffff 0%, #f5f3ff 100%);
+      border-radius: 24px;
+      border: 1px solid rgba(99,102,241,0.14);
+      box-shadow:
+        0 2px 4px rgba(15,23,42,0.04),
+        0 12px 32px rgba(15,23,42,0.10),
+        0 32px 64px rgba(99,102,241,0.08);
+      padding: 28px 24px;
+      animation: float 6.5s ease-in-out infinite;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero__card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--color-accent) 0%, #8b5cf6 100%);
+      box-shadow: 0 8px 20px rgba(99,102,241,0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero__card-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .hero__card-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero__card-line {
+      height: 9px;
+      border-radius: 5px;
+      background: #e2e8f0;
+    }
+
+    .hero__card-line:nth-child(1) { width: 80%; }
+    .hero__card-line:nth-child(2) { width: 60%; }
+    .hero__card-line:nth-child(3) { width: 72%; }
+
+    .hero__card-tag {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: var(--color-accent-light);
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      width: fit-content;
+    }
+
+    .hero__card-tag-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    /* Floating orb top-right */
+    .hero__orb {
+      position: absolute;
+      top: 36px;
+      right: 36px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(139,92,246,0.22) 0%, rgba(99,102,241,0.32) 100%);
+      border: 1px solid rgba(139,92,246,0.18);
+      backdrop-filter: blur(4px);
+      animation: floatReverse 5.5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    /* Floating square bottom-left */
+    .hero__square {
+      position: absolute;
+      bottom: 56px;
+      left: 24px;
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.14) 0%, rgba(139,92,246,0.22) 100%);
+      border: 1px solid rgba(99,102,241,0.18);
+      transform: rotate(14deg);
+      animation: float 7s ease-in-out -2s infinite;
+      z-index: 2;
+    }
+
+    /* Accent dots */
+    .hero__dot {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 4;
+    }
+
+    .hero__dot--1 {
+      width: 13px; height: 13px;
+      background: var(--color-accent);
+      top: 88px; left: 64px;
+      box-shadow: 0 0 10px rgba(99,102,241,0.5);
+      animation: float 4.5s ease-in-out infinite;
+    }
+
+    .hero__dot--2 {
+      width: 9px; height: 9px;
+      background: #8b5cf6;
+      bottom: 108px; right: 52px;
+      animation: floatReverse 5s ease-in-out -1s infinite;
+    }
+
+    .hero__dot--3 {
+      width: 7px; height: 7px;
+      background: #a78bfa;
+      top: 190px; right: 18px;
+      animation: float 6s ease-in-out -3s infinite;
+    }
+
+    /* ── CARDS / SERVICES ── */
+
+    .cards {
+      position: relative;
+      padding: 100px 24px;
+      background: #f8f7ff;
+      overflow: hidden;
+    }
+
+    .cards::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 220px;
+      background: linear-gradient(to bottom, rgba(99,102,241,0.06) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .cards__header {
+      max-width: 600px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+
+    .cards__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .cards__title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--color-text);
+    }
+
+    .cards__title span {
+      background: linear-gradient(135deg, var(--color-accent) 0%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cards__subtitle {
+      margin-top: 14px;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--color-text-muted);
+    }
+
+    .cards__grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* ── Single card ── */
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid var(--color-border);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.55s cubic-bezier(0.4,0,0.2,1),
+        transform 0.55s cubic-bezier(0.4,0,0.2,1),
+        box-shadow var(--transition),
+        border-color var(--transition);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card.visible:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(15,23,42,0.10), 0 4px 12px rgba(99,102,241,0.10);
+      border-color: rgba(99,102,241,0.28);
+    }
+
+    .card__icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--card-icon-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .card.visible:hover .card__icon-wrap {
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    .card__icon-wrap svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--card-icon-color);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .card__body {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--color-text-muted);
+      flex-grow: 1;
+      margin-bottom: 22px;
+    }
+
+    .card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: gap var(--transition), color var(--transition);
+    }
+
+    .card__link:hover {
+      color: var(--color-accent-hover);
+      gap: 9px;
+    }
+
+    /* ── RESPONSIVE ── */
+
+    @media (max-width: 960px) {
+      .cards__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .cards {
+        padding: 80px 20px;
+      }
+      .cards__header {
+        margin-bottom: 48px;
+      }
+      .cards__grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero__inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px 24px 80px;
+        text-align: center;
+      }
+
+      .hero__content { order: 2; }
+      .hero__visual  { order: 1; height: 300px; }
+
+      .hero__badge,
+      .hero__desc    { margin-left: auto; margin-right: auto; }
+
+      .hero__actions,
+      .hero__stats   { justify-content: center; }
+
+      .hero__card  { width: 180px; height: 225px; }
+
+      .hero__ring {
+        width: 270px;
+        height: 270px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav,
+      .btn-cta:not(.mobile-nav .btn-cta) {
+        display: none;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .mobile-nav {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero__title { font-size: 1.9rem; }
+      .hero__stats { gap: 16px; }
+      .hero__visual { height: 240px; }
+      .hero__ring { width: 220px; height: 220px; }
+    }
+
+    /* ── CONTACT ── */
+
+    .contact {
+      position: relative;
+      padding: 100px 24px;
+      background: linear-gradient(160deg, #f0f4ff 0%, #faf5ff 100%);
+      overflow: hidden;
+    }
+
+    .contact__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .contact__title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--color-text);
+      margin-bottom: 16px;
+    }
+
+    .contact__title span {
+      background: linear-gradient(135deg, var(--color-accent) 0%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact__desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--color-text-muted);
+      margin-bottom: 40px;
+    }
+
+    .contact__items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact__item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact__item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--color-accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact__item-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--color-accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact__item-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact__item-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    /* Form card */
+
+    .contact__form {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid var(--color-border);
+      padding: 40px;
+      box-shadow: 0 4px 24px rgba(15,23,42,0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field__label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .field__label span {
+      color: var(--color-text-muted);
+      font-weight: 400;
+    }
+
+    .field__input,
+    .field__textarea {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: var(--font);
+      font-size: 0.95rem;
+      color: var(--color-text);
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .field__textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .field__input::placeholder,
+    .field__textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .field__input:focus,
+    .field__textarea:focus {
+      border-color: var(--color-accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+    }
+
+    .field__input.error,
+    .field__textarea.error {
+      border-color: #f43f5e;
+      box-shadow: 0 0 0 3px rgba(244,63,94,0.10);
+    }
+
+    .field__error {
+      font-size: 0.78rem;
+      color: #f43f5e;
+      font-weight: 500;
+      display: none;
+    }
+
+    .field__error.show {
+      display: block;
+    }
+
+    .contact__submit {
+      width: 100%;
+      padding: 14px 28px;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--color-accent);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+      margin-top: 4px;
+    }
+
+    .contact__submit:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(99,102,241,0.42);
+    }
+
+    .contact__submit:active {
+      transform: translateY(0);
+    }
+
+    /* Toast */
+
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(15,23,42,0.3);
+      transform: translateY(90px);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast__icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toast__icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── FOOTER ── */
+
+    .footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 72px 24px 0;
+    }
+
+    .footer__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer__brand .logo__text {
+      color: #ffffff;
+    }
+
+    .footer__brand-desc {
+      margin-top: 14px;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: #64748b;
+      max-width: 260px;
+    }
+
+    .footer__col-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 18px;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .footer__link {
+      font-size: 0.875rem;
+      color: #64748b;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer__link:hover {
+      color: #ffffff;
+    }
+
+    .footer__contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer__contact-item {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    .footer__socials {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer__social {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .footer__social:hover {
+      background: rgba(99,102,241,0.2);
+      border-color: rgba(99,102,241,0.4);
+      transform: translateY(-2px);
+    }
+
+    .footer__social svg {
+      width: 18px;
+      height: 18px;
+      fill: #64748b;
+      transition: fill var(--transition);
+    }
+
+    .footer__social:hover svg {
+      fill: #ffffff;
+    }
+
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      font-size: 0.82rem;
+      color: #475569;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer__bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer__bottom-link {
+      color: #475569;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer__bottom-link:hover {
+      color: #94a3b8;
+    }
+
+    /* ── CONTACT & FOOTER RESPONSIVE ── */
+
+    @media (max-width: 900px) {
+      .contact__inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+
+      .footer__brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .contact {
+        padding: 80px 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact__form {
+        padding: 28px 20px;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .toast {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="header" id="header">
+    <div class="header__inner">
+
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="Металабс — на главную">
+        <svg class="logo__icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#6366f1"/>
+          <path d="M8 26V12l10 8 10-8v14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="3" fill="#fff" opacity="0.9"/>
+        </svg>
+        <span class="logo__text">Мета<span>лабс</span></span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#" class="nav__link">Главная</a>
+        <a href="#about" class="nav__link">О нас</a>
+        <a href="#services" class="nav__link">Услуги</a>
+        <a href="#contact" class="nav__link">Контакты</a>
+      </nav>
+
+      <a href="#contact" class="btn-cta">Начать</a>
+
+      <!-- Burger (mobile) -->
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+    <a href="#" class="mobile-nav__link">Главная</a>
+    <a href="#about" class="mobile-nav__link">О нас</a>
+    <a href="#services" class="mobile-nav__link">Услуги</a>
+    <a href="#contact" class="mobile-nav__link">Контакты</a>
+    <a href="#contact" class="btn-cta">Начать</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+
+    <!-- Background decorative blobs -->
+    <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--3" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+
+      <!-- Left: text -->
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          Новый уровень технологий
+        </div>
+
+        <h1 class="hero__title">
+          Создаём цифровые<br>
+          продукты, которые<br>
+          <span class="hero__title-accent">меняют правила</span>
+        </h1>
+
+        <p class="hero__desc">
+          Металабс — команда инженеров и дизайнеров, которая превращает идеи
+          в масштабируемые решения. Быстро, надёжно, красиво.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#contact" class="hero__btn hero__btn--primary">Начать проект</a>
+          <a href="#services" class="hero__btn hero__btn--outline">Наши услуги</a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-value">50+</span>
+            <span class="hero__stat-label">проектов</span>
+          </div>
+          <div class="hero__stat-divider" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-value">5 лет</span>
+            <span class="hero__stat-label">на рынке</span>
+          </div>
+          <div class="hero__stat-divider" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-value">98%</span>
+            <span class="hero__stat-label">довольных клиентов</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: visual -->
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__ring"></div>
+
+        <div class="hero__card">
+          <div class="hero__card-icon">
+            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 20V8l9 6 9-6v12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="13" cy="14" r="2.5" fill="#fff" opacity="0.85"/>
+            </svg>
+          </div>
+          <div class="hero__card-lines">
+            <div class="hero__card-line"></div>
+            <div class="hero__card-line"></div>
+            <div class="hero__card-line"></div>
+          </div>
+          <div class="hero__card-tag">
+            <span class="hero__card-tag-dot"></span>
+            В работе
+          </div>
+        </div>
+
+        <div class="hero__orb"></div>
+        <div class="hero__square"></div>
+        <div class="hero__dot hero__dot--1"></div>
+        <div class="hero__dot hero__dot--2"></div>
+        <div class="hero__dot hero__dot--3"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CARDS SECTION -->
+  <section class="cards" id="services">
+
+    <div class="cards__header">
+      <div class="cards__label">Наши услуги</div>
+      <h2 class="cards__title">Всё, что нужно для<br><span>успешного продукта</span></h2>
+      <p class="cards__subtitle">Мы покрываем полный цикл разработки — от идеи до поддержки в проде. Никаких лишних звеньев, только результат.</p>
+    </div>
+
+    <div class="cards__grid">
+
+      <article class="card" style="--card-icon-bg:#eef2ff; --card-icon-color:#6366f1;">
+        <div class="card__icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h8l-2 8 10-12h-8l2-8z"/></svg>
+        </div>
+        <h3 class="card__title">Быстрая разработка</h3>
+        <p class="card__body">Запускаем MVP за 4–6 недель. Итеративные спринты, чёткий роадмап и прозрачная коммуникация на каждом шаге.</p>
+        <a href="#contact" class="card__link">Подробнее <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card" style="--card-icon-bg:#f5f3ff; --card-icon-color:#8b5cf6;">
+        <div class="card__icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 class="card__title">Современный стек</h3>
+        <p class="card__body">TypeScript, React, Next.js, Node.js, PostgreSQL. Только проверенные технологии с сильной экосистемой и долгосрочной поддержкой.</p>
+        <a href="#contact" class="card__link">Подробнее <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card" style="--card-icon-bg:#ecfdf5; --card-icon-color:#10b981;">
+        <div class="card__icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>
+        </div>
+        <h3 class="card__title">Поддержка 24/7</h3>
+        <p class="card__body">Мониторинг, алёртинг и дежурная команда круглосуточно. Среднее время реакции на инцидент — менее 15 минут.</p>
+        <a href="#contact" class="card__link">Подробнее <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card" style="--card-icon-bg:#fff1f2; --card-icon-color:#f43f5e;">
+        <div class="card__icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="card__title">Безопасность</h3>
+        <p class="card__body">OWASP-аудит, шифрование данных, RBAC и регулярные пентесты. Безопасность — не опция, а фундаментальное требование.</p>
+        <a href="#contact" class="card__link">Подробнее <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card" style="--card-icon-bg:#fffbeb; --card-icon-color:#f59e0b;">
+        <div class="card__icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h3 class="card__title">Масштабируемость</h3>
+        <p class="card__body">Проектируем архитектуру с запасом на рост. Микросервисы, горизонтальное масштабирование и облачная инфраструктура.</p>
+        <a href="#contact" class="card__link">Подробнее <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card" style="--card-icon-bg:#eff6ff; --card-icon-color:#3b82f6;">
+        <div class="card__icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3 class="card__title">Аналитика</h3>
+        <p class="card__body">Дашборды, воронки, когортный анализ. Принимайте решения на основе данных, а не догадок и интуиции.</p>
+        <a href="#contact" class="card__link">Подробнее <span aria-hidden="true">→</span></a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+
+      <!-- Left: info -->
+      <div class="contact__info">
+        <div class="contact__label">Связаться с нами</div>
+        <h2 class="contact__title">Готовы начать<br><span>ваш проект?</span></h2>
+        <p class="contact__desc">Оставьте заявку, и наш менеджер свяжется с вами в течение одного рабочего дня. Обсудим задачу, сроки и бюджет без обязательств.</p>
+
+        <div class="contact__items">
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Email</div>
+              <div class="contact__item-value">hello@metalabs.ru</div>
+            </div>
+          </div>
+
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .89h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.74a16 16 0 006.29 6.29l1.18-1.18a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Телефон</div>
+              <div class="contact__item-value">+7 (495) 123-45-67</div>
+            </div>
+          </div>
+
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Адрес</div>
+              <div class="contact__item-value">Москва, ул. Технологическая, 12</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="contact__form" id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <label class="field__label" for="cf-name">Имя</label>
+            <input class="field__input" id="cf-name" type="text" placeholder="Иван Иванов" autocomplete="name" />
+            <span class="field__error" id="cf-name-err">Введите ваше имя</span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-email">Email</label>
+            <input class="field__input" id="cf-email" type="email" placeholder="ivan@company.ru" autocomplete="email" />
+            <span class="field__error" id="cf-email-err">Введите корректный email</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="cf-phone">Телефон <span>(необязательно)</span></label>
+          <input class="field__input" id="cf-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="cf-message">Сообщение</label>
+          <textarea class="field__textarea" id="cf-message" placeholder="Расскажите о вашем проекте..."></textarea>
+          <span class="field__error" id="cf-message-err">Напишите сообщение</span>
+        </div>
+
+        <button class="contact__submit" id="cf-submit" type="button">Отправить сообщение</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="toast__icon">
+      <svg viewBox="0 0 14 14"><polyline points="2,7 5.5,10.5 12,3"/></svg>
+    </div>
+    Сообщение успешно отправлено!
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <div class="footer__grid">
+
+        <!-- О компании -->
+        <div class="footer__brand">
+          <a href="#" class="logo" aria-label="Металабс">
+            <svg class="logo__icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#6366f1"/>
+              <path d="M8 26V12l10 8 10-8v14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="20" r="3" fill="#fff" opacity="0.9"/>
+            </svg>
+            <span class="logo__text">Мета<span>лабс</span></span>
+          </a>
+          <p class="footer__brand-desc">Создаём цифровые продукты, которые работают на результат. Разработка, дизайн, аналитика — под одной крышей.</p>
+        </div>
+
+        <!-- Навигация -->
+        <div>
+          <div class="footer__col-title">Навигация</div>
+          <ul class="footer__links">
+            <li><a href="#hero" class="footer__link">Главная</a></li>
+            <li><a href="#about" class="footer__link">О нас</a></li>
+            <li><a href="#services" class="footer__link">Услуги</a></li>
+            <li><a href="#contact" class="footer__link">Контакты</a></li>
+          </ul>
+        </div>
+
+        <!-- Контакты -->
+        <div>
+          <div class="footer__col-title">Контакты</div>
+          <div class="footer__contact-items">
+            <div class="footer__contact-item">hello@metalabs.ru</div>
+            <div class="footer__contact-item">+7 (495) 123-45-67</div>
+            <div class="footer__contact-item">Москва, Технологическая 12</div>
+          </div>
+        </div>
+
+        <!-- Соцсети -->
+        <div>
+          <div class="footer__col-title">Соцсети</div>
+          <div class="footer__socials">
+            <a href="#" class="footer__social" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+            <a href="#" class="footer__social" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="#" class="footer__social" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="footer__social" aria-label="ВКонтакте">
+              <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C5.21 10.767 4.642 8.55 4.642 8.07c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.779.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.491-.085.745-.576.745z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Металабс. Все права защищены.</span>
+        <div class="footer__bottom-links">
+          <a href="#" class="footer__bottom-link">Политика конфиденциальности</a>
+          <a href="#" class="footer__bottom-link">Условия использования</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const burger = document.getElementById('burger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    // Sticky scroll
+    const onScroll = () => {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Burger toggle
+    burger.addEventListener('click', () => {
+      const isOpen = burger.classList.toggle('open');
+      mobileNav.classList.toggle('open', isOpen);
+      burger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close mobile nav on link click
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Cards stagger entrance via Intersection Observer
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const card = entry.target;
+          setTimeout(() => card.classList.add('visible'), parseInt(card.dataset.delay, 10));
+          cardObserver.unobserve(card);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.card').forEach((card, i) => {
+      card.dataset.delay = i * 90;
+      cardObserver.observe(card);
+    });
+
+    // ── Contact form validation ──
+
+    const cfName    = document.getElementById('cf-name');
+    const cfEmail   = document.getElementById('cf-email');
+    const cfPhone   = document.getElementById('cf-phone');
+    const cfMessage = document.getElementById('cf-message');
+    const cfSubmit  = document.getElementById('cf-submit');
+    const toast     = document.getElementById('toast');
+
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setError(input, errId, show) {
+      input.classList.toggle('error', show);
+      document.getElementById(errId).classList.toggle('show', show);
+    }
+
+    function validate() {
+      let valid = true;
+
+      if (!cfName.value.trim()) {
+        setError(cfName, 'cf-name-err', true);
+        valid = false;
+      } else {
+        setError(cfName, 'cf-name-err', false);
+      }
+
+      if (!emailRe.test(cfEmail.value.trim())) {
+        setError(cfEmail, 'cf-email-err', true);
+        valid = false;
+      } else {
+        setError(cfEmail, 'cf-email-err', false);
+      }
+
+      if (!cfMessage.value.trim()) {
+        setError(cfMessage, 'cf-message-err', true);
+        valid = false;
+      } else {
+        setError(cfMessage, 'cf-message-err', false);
+      }
+
+      return valid;
+    }
+
+    // Clear error on input
+    [cfName, cfEmail, cfMessage].forEach(el => {
+      el.addEventListener('input', () => {
+        if (el.classList.contains('error')) {
+          setError(el, el.id + '-err', false);
+        }
+      });
+    });
+
+    cfSubmit.addEventListener('click', () => {
+      if (!validate()) return;
+
+      cfName.value    = '';
+      cfEmail.value   = '';
+      cfPhone.value   = '';
+      cfMessage.value = '';
+
+      let toastTimer;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+    });
+  </script>
+</body>
+</html>
